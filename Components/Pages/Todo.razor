@@ -2,20 +2,24 @@
 @rendermode InteractiveServer
 
 <PageTitle>Todo</PageTitle>
-<h3>Todo tiene tareas sin completar(@todos.Count(todo => !todo.IsDone))</h3>
+<h3 class="title-todo">Todo tiene tareas sin completar(@todos.Count(todo => !todo.IsDone))</h3>
 
-<ul>
-    @foreach (var todo in todos)
-    {
-        <li>
-            <input type="checkbox" @bind="todo.IsDone"/>
-            <input @bind="todo.Title"/>
-        </li>
-    }
-</ul>
+<div class="container">
+    <ul class="list-group">
+        @foreach (var todo in todos)
+        {
+            <li class="list-group-item d-flex align-items-center gap-4">
+                <input class="form-check-input" type="checkbox" @bind="todo.IsDone"/>
+                <input class="form-control" @bind="todo.Title"/>
+            </li>
+        }
+    </ul>
 
-<input placeholder="Something todo" @bind="newTodo"/>
-<button @onclick="AddTodo">Add todo</button>
+    <div class="container d-flex gap-3 mt-4">
+        <input class="form-control" placeholder="Something todo" @bind="newTodo" />
+        <button class="btn btn-primary" @onclick="AddTodo">Añadir</button>
+    </div>
+</div>
 
 @code {
     private string? newTodo;
